@@ -1,0 +1,182 @@
+🔧 GUÍA DE DEPURACIÓN - PROBLEMAS COMUNES
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 1: npm install falla
+
+Solución:
+  1. Abre PowerShell como administrador
+  2. Navega a: c:\Users\USER\Desktop\Portafolio\Yo\client
+  3. Ejecuta:
+     Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+     npm cache clean --force
+     npm install
+
+  4. Si aún falla, intenta:
+     npm install --legacy-peer-deps
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 2: npx vite no funciona
+
+Solución:
+  1. Asegúrate de que Node.js está instalado:
+     node --version
+  
+  2. Verifica que estás en el directorio correcto:
+     pwd (debe mostrar: c:\Users\USER\Desktop\Portafolio\Yo\client)
+  
+  3. Reinstala vite:
+     npm install vite --save-dev
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 3: No puedo acceder a http://localhost:5173
+
+Solución:
+  1. Verifica que vite está corriendo:
+     - Deberías ver mensajes en PowerShell
+     - Busca algo como "VITE v5.4..." y "Local: http://localhost:5173"
+  
+  2. Si no ves el mensaje, prueba:
+     - Presiona Ctrl+C en PowerShell
+     - Ejecuta nuevamente: npx vite
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 4: Los certificados no aparecen
+
+Solución:
+  1. Verifica que el archivo está en la ruta correcta:
+     client/public/certificates/
+  
+  2. Verifica el nombre del archivo en CertificatesEnhanced.tsx:
+     image: '/certificates/tu-archivo.jpg'
+  
+  3. El archivo debe existir exactamente con ese nombre
+  
+  4. Recarga la página: Ctrl+F5 o Ctrl+Shift+R
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 5: El tema no cambia
+
+Solución:
+  1. Abre la consola del navegador: F12
+  
+  2. Ve a la pestaña "Console"
+  
+  3. Ejecuta:
+     localStorage.clear()
+  
+  4. Recarga la página: F5
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 6: Errores de TypeScript
+
+Solución:
+  1. Abre PowerShell en el directorio client
+  
+  2. Ejecuta:
+     npx tsc --noEmit
+  
+  3. Lee los errores reportados
+  
+  4. Generalmente la solución es:
+     npm install
+     npx tsc --skipLibCheck
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 7: El puerto 5173 está en uso
+
+Solución:
+  1. Otro programa está usando el puerto 5173
+  
+  2. Cierra otros proyectos Vite/React
+  
+  3. Si necesitas otro puerto, ejecuta:
+     npx vite --port 3000
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 8: Cambios no se guardan/actualizan
+
+Solución:
+  1. Verifica que el archivo se guardó (Ctrl+S)
+  
+  2. Recarga la página del navegador: F5 o Ctrl+Shift+R
+  
+  3. El Hot Module Replacement (HMR) debería actualizar automáticamente
+  
+  4. Si no funciona, reinicia vite:
+     - Presiona Ctrl+C en PowerShell
+     - Ejecuta: npx vite
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 9: Muchos errores en la consola
+
+Solución:
+  1. Abre F12 y ve a "Console"
+  
+  2. Lee los errores:
+     - "Cannot find module" → npm install
+     - "useTheme is not defined" → Revisa imports
+     - Otros errores → Busca el componente mencionado
+
+  3. Genera un nuevo build:
+     npm run build
+
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA 10: Aplicación muy lenta
+
+Solución:
+  1. Abre DevTools (F12)
+  2. Ve a "Performance" y graba una sesión
+  3. Identifica qué está lento
+  4. Soluciones comunes:
+     - Imágenes muy grandes: comprime
+     - Demasiadas animaciones: reduce cantidad
+     - Componentes pesados: divide en más pequeños
+
+═══════════════════════════════════════════════════════════════════
+
+COMANDO PARA LIMPIAR Y REINSTALAR TODO
+
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue ; `
+npm cache clean --force ; `
+npm install ; `
+npx vite
+
+═══════════════════════════════════════════════════════════════════
+
+SI NADA FUNCIONA:
+
+1. Verifica que tienes Node.js 18+ instalado:
+   node --version
+   npm --version
+
+2. Crea una nueva carpeta de prueba:
+   mkdir C:\test-vite
+   cd C:\test-vite
+   npm create vite@latest . -- --template react-ts
+   npm install
+   npm run dev
+
+3. Si eso funciona, el problema es con tu portafolio
+4. Si no funciona, el problema es con Node.js/npm
+
+═══════════════════════════════════════════════════════════════════
+
+CONTACTO CON SOPORTE:
+
+Verifica estos archivos:
+- MEJORAS_PORTAFOLIO.md
+- GUIA_RAPIDA.txt
+- INICIO_NUEVO.md
+- IMPLEMENTACION_COMPLETADA.txt
+
+═══════════════════════════════════════════════════════════════════

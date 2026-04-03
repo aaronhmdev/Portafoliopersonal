@@ -1,0 +1,240 @@
+# ⚡ GUÍA RÁPIDA - 5 MINUTOS PARA PERSONALIZAR
+
+## 🎯 Tu portfolio está listo. Aquí te muestro qué hacer.
+
+---
+
+## 1️⃣ VER TU PORTFOLIO
+
+Abre en el navegador:
+```
+http://localhost:5176/
+```
+
+✅ Deberías ver tu portfolio con:
+- Navbar en la parte superior
+- Botón Sun/Moon para cambiar tema
+- Sección de Proyectos Destacados
+- Modal al hacer click en "Ver Proyecto"
+
+---
+
+## 2️⃣ CAMBIAR PROYECTOS (5 MINUTOS)
+
+### Archivo a editar:
+```
+client/src/components/ProjectsShowcaseNew.tsx
+```
+
+### Qué hacer:
+1. Abre el archivo
+2. Busca: `const projectsData: Project[] = [`
+3. Verás 3 proyectos (id: 1, 2, 3)
+4. Cambia cada uno con TUS datos:
+
+```typescript
+{
+  id: 1,
+  title: 'Mi Proyecto Increíble',           // ← CAMBIAR
+  description: 'Breve descripción',          // ← CAMBIAR
+  fullDescription: 'Descripción larga...',   // ← CAMBIAR
+  technologies: ['React', 'TypeScript'],     // ← CAMBIAR
+  image: 'https://url-imagen.com/img.jpg',   // ← CAMBIAR
+  link: 'https://mi-proyecto.com',           // ← CAMBIAR (o dejar)
+  github: 'https://github.com/mi-repo',      // ← CAMBIAR (o dejar)
+  features: ['Feature 1', 'Feature 2', ...], // ← CAMBIAR
+  impact: 'Logro importante',                // ← CAMBIAR
+}
+```
+
+5. **Guarda el archivo** (Ctrl+S)
+6. **Recarga el navegador** (F5)
+7. ¡LISTO!
+
+---
+
+## 3️⃣ CAMBIAR COLORES (2 MINUTOS)
+
+### Archivo a editar:
+```
+client/src/store/themeStore.ts
+```
+
+### Qué hacer:
+1. Abre el archivo
+2. Busca `themeConfig = {`
+3. Dentro verás `dark: {...}` y `light: {...}`
+4. Cambia estos colores:
+
+```typescript
+dark: {
+  primary: '#3b82f6',    // ← Color principal (cambiar aquí)
+  secondary: '#a855f7',  // ← Color secundario (cambiar aquí)
+  ...
+}
+
+light: {
+  primary: '#2563eb',    // ← Color principal (cambiar aquí)
+  secondary: '#9333ea',  // ← Color secundario (cambiar aquí)
+  ...
+}
+```
+
+5. **Guarda** (Ctrl+S)
+6. **Recarga** (F5)
+7. ¡LISTO!
+
+---
+
+## 4️⃣ CAMBIAR NAVBAR (1 MINUTO)
+
+### Archivo a editar:
+```
+client/src/components/EnhancedNavigation.tsx
+```
+
+### Qué hacer:
+1. Abre el archivo
+2. Busca: `const navItems = [`
+3. Cambia los `label` (SOLO EL TEXTO):
+
+```typescript
+const navItems = [
+  { label: 'Inicio', id: 'hero' },              // ← Solo cambiar 'Inicio'
+  { label: 'Habilidades', id: 'skills' },       // ← Solo cambiar 'Habilidades'
+  { label: 'Servicios', id: 'services' },       // ← Solo cambiar 'Servicios'
+  { label: 'Proyectos', id: 'projects' },       // ← Solo cambiar 'Proyectos'
+  { label: 'Certificados', id: 'certificates' }, // ← Solo cambiar 'Certificados'
+  { label: 'Contacto', id: 'contact' },         // ← Solo cambiar 'Contacto'
+]
+```
+
+4. **Guarda** (Ctrl+S)
+5. **Recarga** (F5)
+6. ¡LISTO!
+
+---
+
+## ✅ PRUEBA RÁPIDA
+
+1. **Navbar funciona** → Click en "Proyectos" → ¿Se desplaza? ✅
+2. **Tema funciona** → Click en Sun/Moon → ¿Cambia color? ✅
+3. **Modal funciona** → Click en "Ver Proyecto" → ¿Se abre? ✅
+4. **Responsive** → Mira en móvil → ¿Se ve bien? ✅
+
+---
+
+## 🎨 COLORES PREDEFINIDOS (COPIA Y PEGA)
+
+Si no quieres buscar colores, usa estos:
+
+### Azul Profesional
+```
+Dark:  #3b82f6
+Light: #2563eb
+```
+
+### Púrpura Moderno
+```
+Dark:  #a855f7
+Light: #9333ea
+```
+
+### Verde Fresco
+```
+Dark:  #10b981
+Light: #059669
+```
+
+### Rosa Atractivo
+```
+Dark:  #ec4899
+Light: #db2777
+```
+
+### Naranja Energético
+```
+Dark:  #f59e0b
+Light: #d97706
+```
+
+---
+
+## 🖼️ IMÁGENES GRATIS
+
+Usa estas URLs directamente (no necesitas descargar):
+
+### Opción 1: Unsplash
+```
+https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop
+```
+
+### Opción 2: Pexels
+```
+https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg
+```
+
+Busca tu imagen favorita en estas webs y copia la URL.
+
+---
+
+## 🔄 SI ALGO VA MAL
+
+### Recarga sin caché
+```
+Ctrl + Shift + R (Windows)
+Cmd + Shift + R (Mac)
+```
+
+### Reinicia el servidor
+```bash
+Presiona Ctrl+C en la terminal
+Ejecuta: npx vite --host
+```
+
+### Error en el código
+- Verifica las comas y comillas
+- Compara con el ejemplo de arriba
+- Recarga el navegador
+
+---
+
+## 📱 VERSIÓN FINAL
+
+**Tu portfolio estará en:**
+- Local: http://localhost:5176/
+- Red: http://192.168.1.6:5176/
+
+**Para compartir:**
+- Despliega en Vercel, Netlify o GitHub Pages
+- Tu link público estará listo
+
+---
+
+## 🎬 RESUMEN
+
+| Acción | Archivo | Tiempo |
+|--------|---------|--------|
+| Cambiar proyectos | ProjectsShowcaseNew.tsx | 5 min |
+| Cambiar colores | themeStore.ts | 2 min |
+| Cambiar navbar | EnhancedNavigation.tsx | 1 min |
+| **Total** | - | **8 min** |
+
+---
+
+## 🚀 ¡LISTO!
+
+Una vez que personalices los 3 archivos:
+
+1. ✅ Tus proyectos aparecerán
+2. ✅ Tus colores se aplicarán
+3. ✅ Tu navbar se actualizará
+4. ✅ Tu portfolio estará listo
+
+**¡A publicar! 🎉**
+
+---
+
+**Documentación completa:** Ver otros .md en la carpeta
+**Servidor:** http://localhost:5176/
+**Última actualización:** 2024-02-01
